@@ -27,7 +27,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col">{children}        <script src="https://su-slopads.vercel.app/api/promo.js" defer></script>
+      <body className="min-h-full flex flex-col">{children}        <script src="https://slopads-mlx.vercel.app/api/promo.js" defer></script>
       </body>
     </html>
   );
