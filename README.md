@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InvoiceAI
 
-## Getting Started
+> Drop in a photo or scan of an invoice and get its fields back as structured JSON.
 
-First, run the development server:
+**[Live demo](https://su-invoiceai.vercel.app)**
+
+Retyping invoices into a spreadsheet is manual data entry that a vision model can do. InvoiceAI reads the dropped image in the browser, converts it to a base64 data URL, and posts it to a serverless route that sends it to Llama 4 Scout on Groq with a fixed output schema. The response comes back as vendor, invoice number, dates, subtotal, tax, total, currency, and a line-item array, rendered as a table alongside a preview of the original image.
+
+## Features
+
+- Drag-and-drop or click-to-upload for JPG, PNG, and WebP images
+- Thumbnail preview of the uploaded invoice next to the extracted results
+- Fixed extraction schema: vendor, invoice number, date, due date, subtotal, tax, total, currency
+- Line items broken out with description, quantity, unit price, and amount
+- Copy the extracted data as formatted JSON
+- Falls back to showing the raw model response when the output isn't parseable as JSON
+
+## Stack
+
+- Next.js 16 (App Router) with React 19 and TypeScript
+- Tailwind CSS v4
+- Groq API — `meta-llama/llama-4-scout-17b-16e-instruct` (vision)
+
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requires `GROQ_API_KEY` in `.env.local` (see `.env.example`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Part of a series of 91 small web apps. [Browse them all](https://su-slopmachine.vercel.app).
